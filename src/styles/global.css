@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2-variations'),
+       url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF, U+2190-21FF, U+2200-22FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Variable.woff2') format('woff2-variations'),
+       url('/fonts/JetBrainsMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF, U+2190-21FF, U+2200-22FF;
+}
+
+:root {
+  --c-bg: #F5F2EB;
+  --c-surface: #FFFFFF;
+  --c-ink: #111111;
+  --c-ink-muted: #6B6862;
+  --c-line: #1A1A1A;
+  --c-border: #DCD7CB;
+  --c-pv: #E8A91C;
+  --c-bus: #C8531E;
+  --c-safe: #2F6F4E;
+  --c-fault: #B22C2C;
+  --c-earth: #4A4A47;
+}
+
+body {
+  font-family: theme(fontFamily.sans);
+  background: theme(colors.bg);
+  color: theme(colors.ink);
+  font-feature-settings: 'cv11', 'ss01';
+}
