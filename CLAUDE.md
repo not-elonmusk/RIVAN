@@ -101,8 +101,8 @@ through it without an interpreter.
 - Phase 3 — Fault data — complete.
 - Phase 4 — Layout shell + output-cable correction — complete.
 - Phase 5 — Overview section — complete.
-- Phase 6 — Interface schematic view — pending.
-- Phase 7 — Interface inspector — pending.
+- Phase 6 — Interface section — complete.
+- Phase 7 — Interface inspector — complete.
 - Phase 8 — Interface skid cutaway view — pending.
 - Phase 9 — Fault Lab — pending.
 - Phase 10 — Design / configurator — pending.

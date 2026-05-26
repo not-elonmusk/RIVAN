@@ -1,3 +1,20 @@
+// Diagram coordinate system — pinned at Phase 6.
+// Both schematicPosition and skidPosition use the same viewBox.
+//
+// viewBox: 0 0 1280 480
+//
+// Schematic (horizontal block diagram):
+//   x = 80   PV strings
+//   x = 240  combiner box + internals
+//   x = 480  main DC switchgear + internals
+//   x = 720  DC/DC converter skid + module internals
+//   x = 1000 output protection
+//   x = 1100 output cable
+//   y centreline = 240
+//   y = 60   control bus (safety PLC, e-stop, interlocks)
+//   y = 420  bonding network bar
+//   y = 460  earth electrode
+
 import type { Component, Connection } from '@/lib/types';
 
 // Source of truth for every piece of equipment on the pv → stack interface.
