@@ -103,7 +103,10 @@ through it without an interpreter.
 - Phase 5 — Overview section — complete.
 - Phase 6 — Interface section — complete.
 - Phase 7 — Interface inspector — complete.
-- Phase 8 — Interface skid cutaway view — pending.
-- Phase 9 — Fault Lab — pending.
-- Phase 10 — Design / configurator — pending.
-- Phase 11 — Polish & deploy — pending.
+- Phase 8 — Scope reduction (remove cutaway, control layer, safety strip) — complete.
+- Phase 9 — Fault lab — complete.
+- Phase 10 — Scope cut, headline refresh, label alignment — complete.
+- Phase 11 — Consolidated edit pass (ten changes) — complete.
+- Phase 12 — UI refinement pass (eight changes) — complete.
+- Phase 14 — Final polish: hide 2 faults, sun/stack states, keyboard shortcuts, viewBox fix — complete.
+- Phase 15 — Final batch: zoom, clickable overview, brand mark, scope legend, OE labels — complete.

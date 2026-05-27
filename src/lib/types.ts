@@ -40,7 +40,6 @@ export type ComponentStatus =
 export type DiagramLayer =
   | 'energy'
   | 'protection'
-  | 'control'
   | 'bonding'
   | 'standards';
 

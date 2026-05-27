@@ -1,18 +1,8 @@
 import { create } from 'zustand';
 import type { DiagramLayer, ComponentId, FaultId } from '@/lib/types';
 
-export type Language = 'engineer' | 'plain';
-export type InterfaceView = 'schematic' | 'skid';
-
 interface AppState {
-  // Global UI state
-  language: Language;
-  setLanguage: (lang: Language) => void;
-
   // Interface section state
-  view: InterfaceView;
-  setView: (view: InterfaceView) => void;
-
   activeLayers: Set<DiagramLayer>;
   toggleLayer: (layer: DiagramLayer) => void;
 
@@ -27,12 +17,6 @@ interface AppState {
 }
 
 export const useAppStore = create<AppState>((set) => ({
-  language: 'engineer',
-  setLanguage: (language) => set({ language }),
-
-  view: 'schematic',
-  setView: (view) => set({ view }),
-
   // Energy is on by default; everything else off.
   activeLayers: new Set<DiagramLayer>(['energy']),
   toggleLayer: (layer) => set((s) => {

@@ -41,4 +41,9 @@ body {
   background: theme(colors.bg);
   color: theme(colors.ink);
   font-feature-settings: 'cv11', 'ss01';
+  /* Match the visual scale that reads correctly at Chrome 130% zoom.
+     `zoom` is non-standard but cleanly supported in Chromium and
+     WebKit; sticky positioning continues to work under it (unlike
+     `transform: scale()`, which breaks sticky in some browsers). */
+  zoom: 1.2;
 }

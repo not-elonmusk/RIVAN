@@ -5,8 +5,8 @@ import type { StandardId } from '@/lib/types';
 // by phases 4–11. Add fields here only when a section actually
 // renders them.
 export const standardCode: Record<StandardId, string> = {
-  'bs-7671':            'BS 7671',
-  'bs-en-iec-62548':    'BS EN IEC 62548',
+  'bs-7671':            'BS 7671:2018+A3:2024',
+  'bs-en-iec-62548':    'BS IEC 62548-1:2023',
   'bs-en-50618':        'BS EN 50618',
   'bs-en-62446-1':      'BS EN 62446-1',
   'bs-en-60269-6':      'BS EN 60269-6',

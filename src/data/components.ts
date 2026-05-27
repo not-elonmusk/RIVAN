@@ -30,7 +30,7 @@ export const components: Component[] = [
     category: 'pv-collection',
     status: 'mandatory',
     whatItIs: {
-      engineer: 'A series-connected group of monocrystalline PV modules, typically 24–30 in series, producing 800–1500 V DC open-circuit per string.',
+      engineer: 'PV modules supplied by AIKO, wired in series to form one 1500 V DC string. Bypass diodes per cell substring protect against partial shading.',
       plain: 'A line of solar panels wired end-to-end, giving a high DC voltage in sunlight.',
     },
     whyItIsHere: {
@@ -110,7 +110,7 @@ export const components: Component[] = [
   },
   {
     id: 'combiner-spd-type2',
-    name: { engineer: 'Type 2 DC SPD', plain: 'Surge arrester' },
+    name: { engineer: 'Surge protection device, combiner', plain: 'Surge arrester' },
     category: 'pv-collection',
     status: 'mandatory',
     whatItIs: {
@@ -304,7 +304,7 @@ export const components: Component[] = [
   },
   {
     id: 'main-spd-type1-2',
-    name: { engineer: 'Type 1+2 SPD bank', plain: 'Main surge arrester' },
+    name: { engineer: 'Surge protection device, main', plain: 'Main surge arrester' },
     category: 'switchgear',
     status: 'mandatory',
     whatItIs: {
@@ -716,7 +716,7 @@ export const components: Component[] = [
   },
   {
     id: 'output-spd-type2',
-    name: { engineer: 'Type 2 DC SPD, output', plain: 'Output surge arrester' },
+    name: { engineer: 'Surge protection device, output', plain: 'Output surge arrester' },
     category: 'output-protection',
     status: 'mandatory',
     whatItIs: {
@@ -794,7 +794,7 @@ export const components: Component[] = [
   },
   {
     id: 'pv-side-imd',
-    name: { engineer: 'PV-side insulation monitor', plain: 'PV insulation watcher' },
+    name: { engineer: 'Insulation monitoring device, PV side', plain: 'PV insulation watcher' },
     category: 'earthing-bonding',
     status: 'mandatory',
     whatItIs: {
@@ -817,7 +817,7 @@ export const components: Component[] = [
   },
   {
     id: 'output-side-imd',
-    name: { engineer: 'Output-side insulation monitor', plain: 'Output insulation watcher' },
+    name: { engineer: 'Insulation monitoring device, output side', plain: 'Output insulation watcher' },
     category: 'earthing-bonding',
     status: 'mandatory',
     whatItIs: {
@@ -886,7 +886,7 @@ export const components: Component[] = [
     governingStandardIds: ['bs-en-iso-13849-1', 'bs-en-iec-62061', 'bs-en-60204-1', 'smsr-2008'],
     schematicPosition: { x: 720, y: 60 },
     skidPosition: { x: 980, y: 180 },
-    visibleOnLayers: ['energy', 'control', 'standards'],
+    visibleOnLayers: [],
     hoverNote: { engineer: 'Independent Cat 3 PL d hardware', plain: 'Dedicated safety logic' },
   },
   {
@@ -910,7 +910,7 @@ export const components: Component[] = [
     governingStandardIds: ['bs-en-60204-1', 'bs-en-iso-13849-1', 'eaw-1989'],
     schematicPosition: { x: 480, y: 60 },
     skidPosition: { x: 1060, y: 180 },
-    visibleOnLayers: ['energy', 'control', 'standards'],
+    visibleOnLayers: [],
   },
   {
     id: 'permissive-trip-wiring',
@@ -933,7 +933,7 @@ export const components: Component[] = [
     governingStandardIds: ['bs-en-iso-13849-1', 'bs-en-iec-62061', 'bs-en-60204-1'],
     schematicPosition: { x: 1000, y: 60 },
     skidPosition: { x: 1060, y: 260 },
-    visibleOnLayers: ['energy', 'control', 'standards'],
+    visibleOnLayers: [],
   },
   {
     id: 'door-interlocks',
@@ -956,7 +956,7 @@ export const components: Component[] = [
     governingStandardIds: ['bs-en-60204-1', 'bs-en-iso-13849-1', 'eaw-1989'],
     schematicPosition: { x: 600, y: 60 },
     skidPosition: { x: 980, y: 260 },
-    visibleOnLayers: ['energy', 'control', 'standards'],
+    visibleOnLayers: [],
   },
 
   // ────────────────────────────────────────────────────────────────

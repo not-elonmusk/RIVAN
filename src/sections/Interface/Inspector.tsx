@@ -36,10 +36,25 @@ const CONTAINS: Partial<Record<ComponentId, ComponentId[]>> = {
   ],
 };
 
+// True for components whose purpose is protective — fuses, breakers,
+// SPDs, IMDs, contactors, isolators, the discharge and pre-charge
+// circuits, the reverse-block diode, door interlocks, and the safety
+// PLC. The "protects against" section renders only for these; for
+// everyone else the failureModes list is suppressed because it'd read
+// as a fault catalogue, not a justification.
+function isProtectiveComponent(id: ComponentId): boolean {
+  if (id === 'safety-plc') return true;
+  const protectiveSubstrings = [
+    'fuse', 'mccb', 'spd', 'imd', 'contactor',
+    'discharge', 'pre-charge', 'block-diode',
+    'interlock', 'isolator', 'disconnector',
+  ];
+  return protectiveSubstrings.some((s) => id.includes(s));
+}
+
 export function Inspector() {
   const selectedId = useAppStore((s) => s.selectedComponent);
   const setSelected = useAppStore((s) => s.setSelectedComponent);
-  const language = useAppStore((s) => s.language);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -52,6 +67,7 @@ export function Inspector() {
   const close = () => setSelected(null);
   const c = selectedId ? componentById.get(selectedId) ?? null : null;
   const children = c ? CONTAINS[c.id] : undefined;
+  const showProtects = c ? isProtectiveComponent(c.id) : false;
 
   return (
     <AnimatePresence>
@@ -69,7 +85,7 @@ export function Inspector() {
           <motion.aside
             key="drawer"
             role="dialog"
-            aria-label={`Inspector: ${c.name[language]}`}
+            aria-label={`Inspector: ${c.name.engineer}`}
             className="fixed top-0 right-0 z-30 h-screen w-full md:w-[400px] bg-bg border-l border-border overflow-y-auto"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -95,22 +111,46 @@ export function Inspector() {
               </div>
 
               <h3 className="font-sans text-[24px] font-medium text-ink leading-tight">
-                {c.name[language]}
+                {c.name.engineer}
               </h3>
 
               <Block header="what it is">
-                <p className="font-sans text-[16px] text-ink">{c.whatItIs[language]}</p>
+                <p className="font-sans text-[16px] text-ink">{c.whatItIs.engineer}</p>
               </Block>
 
               <Block header="why it's here">
-                <p className="font-sans text-[16px] text-ink">{c.whyItIsHere[language]}</p>
+                <p className="font-sans text-[16px] text-ink">{c.whyItIsHere.engineer}</p>
               </Block>
 
-              <Block header="protects against">
-                <ul className="list-disc pl-5 font-sans text-[14px] text-ink flex flex-col gap-1">
-                  {c.failureModes.map((m, i) => <li key={i}>{m}</li>)}
-                </ul>
-              </Block>
+              {children && children.length > 0 && (
+                <Block header="contains">
+                  <ul className="flex flex-col gap-1">
+                    {children.map((childId) => {
+                      const child = componentById.get(childId);
+                      if (!child) return null;
+                      return (
+                        <li key={childId}>
+                          <button
+                            type="button"
+                            onClick={() => setSelected(childId)}
+                            className="font-mono text-[12px] text-link hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-link rounded-sm text-left"
+                          >
+                            {child.name.engineer}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Block>
+              )}
+
+              {showProtects && c.failureModes.length > 0 && (
+                <Block header="protects against">
+                  <ul className="list-disc pl-5 font-sans text-[14px] text-ink flex flex-col gap-1">
+                    {c.failureModes.map((m, i) => <li key={i}>{m}</li>)}
+                  </ul>
+                </Block>
+              )}
 
               <Block header="governed by">
                 <div className="flex flex-wrap gap-1.5">
@@ -124,34 +164,6 @@ export function Inspector() {
                   ))}
                 </div>
               </Block>
-
-              {c.multiplicity && (
-                <div className="font-mono text-[11px] text-inkMuted">
-                  multiplicity: {c.multiplicity.count} × {c.multiplicity.labelSuffix[language]}
-                </div>
-              )}
-
-              {children && children.length > 0 && (
-                <Block header="contains">
-                  <ul className="flex flex-col gap-1">
-                    {children.map((childId) => {
-                      const child = componentById.get(childId);
-                      if (!child) return null;
-                      return (
-                        <li key={childId}>
-                          <button
-                            type="button"
-                            onClick={() => setSelected(childId)}
-                            className="font-sans text-[14px] text-ink hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm text-left"
-                          >
-                            {child.name[language]}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </Block>
-              )}
             </div>
           </motion.aside>
         </>

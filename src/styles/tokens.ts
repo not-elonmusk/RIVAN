@@ -17,6 +17,7 @@ export const colors = {
   safe:     '#2F6F4E',
   fault:    '#B22C2C',
   earth:    '#4A4A47',
+  link:     '#1F5FBF',  // discoverable blue for clickable text
 } as const;
 
 export type ColorToken = keyof typeof colors;

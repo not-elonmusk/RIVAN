@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAppStore, type InterfaceView } from '@/lib/store';
+import { useAppStore } from '@/lib/store';
 import { components } from '@/data/components';
 import { standardCode } from '@/data/standards';
 import type {
@@ -20,7 +20,10 @@ interface RowDef {
   label: string;
   emphasis?: 'primary' | 'secondary';
   indent?: number;
-  annotation?: string;
+  // When set, the row wraps to two lines: `label` on line 1 and
+  // `labelWrap` on line 2, indented to match the parent. Used for
+  // long labels that would overflow the container width.
+  labelWrap?: string;
 }
 
 interface ContainerDef {
@@ -33,22 +36,10 @@ interface ContainerDef {
   height: number;
   rows: RowDef[];
   anchorRight: { x: number; y: number };
-}
-
-interface SafetyLabelDef {
-  id: ComponentId;
-  x: number;
-  label: string;
-}
-
-interface SafetyStripDef {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  header: string;
-  labelY: number;
-  labels: SafetyLabelDef[];
+  // When true, the container's outer rect is rendered with a dashed
+  // stroke and a transparent fill (matches the electrolyser sentinel
+  // treatment). Used for components that sit outside the skid.
+  dashed?: boolean;
 }
 
 interface BondingBarDef {
@@ -72,17 +63,13 @@ interface BondingDrop {
   y2: number;
 }
 
-interface ControlConn {
-  from: ComponentId;
-  points: { x: number; y: number }[];
-}
-
 const CONTAINERS: ContainerDef[] = [
   {
     id: 'pv-string',
     name: 'PV field',
     badge: '× 80 strings',
     x: 20, y: 240, width: 200, height: 140,
+    dashed: true,
     rows: [
       { id: 'pv-string',      label: 'PV string',         emphasis: 'primary'   },
       { id: 'field-dc-cable', label: 'DC cable, field',   emphasis: 'secondary' },
@@ -91,13 +78,13 @@ const CONTAINERS: ContainerDef[] = [
   },
   {
     id: 'field-combiner-box',
-    name: 'Field combiner box',
+    name: 'String connection box',
     badge: '× 8 in field',
     x: 270, y: 200, width: 220, height: 220,
     rows: [
       { id: 'field-combiner-box',      label: 'Field combiner box',     emphasis: 'primary'   },
       { id: 'gpv-string-fuse',         label: 'gPV string fuse',        emphasis: 'secondary' },
-      { id: 'combiner-spd-type2',      label: 'Type 2 DC SPD',          emphasis: 'secondary' },
+      { id: 'combiner-spd-type2',      label: 'Surge protection device', emphasis: 'secondary' },
       { id: 'combiner-isolator',       label: 'DC load-break isolator', emphasis: 'secondary' },
       { id: 'combiner-string-monitor', label: 'String current monitor', emphasis: 'secondary' },
     ],
@@ -106,14 +93,14 @@ const CONTAINERS: ContainerDef[] = [
   {
     id: 'main-dc-switchgear',
     name: 'Main DC switchgear',
-    x: 540, y: 180, width: 240, height: 260,
+    x: 540, y: 180, width: 240, height: 280,
     rows: [
       { id: 'main-dc-switchgear',   label: 'Main DC switchgear',   emphasis: 'primary'   },
       { id: 'feeder-dc-mccb',       label: 'Feeder DC MCCB',       emphasis: 'secondary' },
       { id: 'main-dc-busbar',       label: 'Main DC busbar',       emphasis: 'secondary' },
       { id: 'main-dc-disconnector', label: 'Main DC disconnector', emphasis: 'secondary' },
-      { id: 'main-spd-type1-2',     label: 'Type 1+2 DC SPD',      emphasis: 'secondary' },
-      { id: 'pv-side-imd',          label: 'PV-side IMD',          emphasis: 'secondary' },
+      { id: 'main-spd-type1-2',     label: 'Surge protection device',  emphasis: 'secondary' },
+      { id: 'pv-side-imd',          label: 'Insulation monitoring device,', labelWrap: 'PV side', emphasis: 'secondary' },
       { id: 'pv-bus-vi-meter',      label: 'PV bus V/I metering',  emphasis: 'secondary' },
     ],
     anchorRight: { x: 780, y: 310 },
@@ -142,33 +129,21 @@ const CONTAINERS: ContainerDef[] = [
   {
     id: 'output-mccb-uvr',
     name: 'Output protection',
-    x: 1160, y: 180, width: 200, height: 260,
+    x: 1160, y: 180, width: 200, height: 280,
     rows: [
       { id: 'output-ar-fuse',      label: 'Output aR fuse',           emphasis: 'secondary' },
       { id: 'output-contactor',    label: 'Output contactor',         emphasis: 'secondary' },
       { id: 'discharge-circuit',   label: 'Discharge circuit',        emphasis: 'secondary' },
-      { id: 'output-mccb-uvr',     label: 'Motorised DC MCCB w/ UVR', emphasis: 'primary',   annotation: '← keystone' },
+      { id: 'output-mccb-uvr',     label: 'Motorised DC MCCB w/ UVR', emphasis: 'primary'   },
       { id: 'output-disconnector', label: 'Output disconnector',      emphasis: 'secondary' },
-      { id: 'output-spd-type2',    label: 'Type 2 DC SPD, output',    emphasis: 'secondary' },
-      { id: 'output-side-imd',     label: 'Output-side IMD',          emphasis: 'secondary' },
+      { id: 'output-spd-type2',    label: 'Surge protection device',  emphasis: 'secondary' },
+      { id: 'output-side-imd',     label: 'Insulation monitoring device,', labelWrap: 'output side', emphasis: 'secondary' },
       { id: 'output-bus-vi-meter', label: 'Output bus V/I metering',  emphasis: 'secondary' },
       { id: 'output-cable',        label: 'Output cable',             emphasis: 'secondary' },
     ],
     anchorRight: { x: 1360, y: 310 },
   },
 ];
-
-const SAFETY_STRIP: SafetyStripDef = {
-  x: 540, y: 60, width: 820, height: 60,
-  header: 'Safety controls',
-  labelY: 92,
-  labels: [
-    { id: 'safety-plc',             x: 635,  label: 'Cat 3 PL d safety PLC'    },
-    { id: 'e-stop-loop',            x: 825,  label: 'Plant E-stop loop'        },
-    { id: 'permissive-trip-wiring', x: 1015, label: 'Permissive / trip wiring' },
-    { id: 'door-interlocks',        x: 1205, label: 'Cabinet door interlocks'  },
-  ],
-};
 
 const BONDING_BAR: BondingBarDef = {
   x: 20, y: 540, width: 1340, height: 28,
@@ -181,7 +156,7 @@ const CHAIN_CONNECTIONS: ChainConn[] = [
   { x1: 490,  x2: 540,  y: 310 },
   { x1: 780,  x2: 830,  y: 310 },
   { x1: 1110, x2: 1160, y: 310 },
-  { x1: 1360, x2: 1380, y: 310 },
+  { x1: 1360, x2: 1380, y: 310 },  // C5 → sentinel — restored with 20 px gap
 ];
 
 // Vertical bonding drops from each container bottom centre down to
@@ -195,25 +170,7 @@ const BONDING_DROPS: BondingDrop[] = [
   { x: 1260, y1: 440, y2: 540 },  // C5
 ];
 
-// Dashed control polylines from safety-strip anchors down to the
-// most-relevant container. Each polyline drops, jogs, then enters
-// the container's top edge.
-const CONTROL_CONNECTIONS: ControlConn[] = [
-  {
-    from: 'safety-plc',
-    points: [{ x: 635, y: 120 }, { x: 635, y: 160 }, { x: 1260, y: 160 }, { x: 1260, y: 180 }],
-  },
-  {
-    from: 'permissive-trip-wiring',
-    points: [{ x: 1015, y: 120 }, { x: 1015, y: 170 }, { x: 1260, y: 170 }, { x: 1260, y: 180 }],
-  },
-  {
-    from: 'door-interlocks',
-    points: [{ x: 1205, y: 120 }, { x: 1205, y: 132 }, { x: 970, y: 132 }, { x: 970, y: 140 }],
-  },
-];
-
-const LAYERS: DiagramLayer[] = ['energy', 'protection', 'control', 'bonding', 'standards'];
+const LAYERS: DiagramLayer[] = ['energy', 'protection', 'bonding', 'standards'];
 
 const componentById: Map<ComponentId, Component> = new Map(
   components.map((c) => [c.id, c]),
@@ -237,18 +194,14 @@ interface HoverInfo {
 }
 
 export function Interface() {
-  const view = useAppStore((s) => s.view);
-  const setView = useAppStore((s) => s.setView);
   const activeLayers = useAppStore((s) => s.activeLayers);
   const toggleLayer = useAppStore((s) => s.toggleLayer);
-  const language = useAppStore((s) => s.language);
   const selectedId = useAppStore((s) => s.selectedComponent);
   const setSelected = useAppStore((s) => s.setSelectedComponent);
 
   const [hovered, setHovered] = useState<HoverInfo | null>(null);
 
   const energyOn    = activeLayers.has('energy');
-  const controlOn   = activeLayers.has('control');
   const bondingOn   = activeLayers.has('bonding');
   const standardsOn = activeLayers.has('standards');
 
@@ -264,22 +217,21 @@ export function Interface() {
             <span className="font-mono text-[12px] leading-none text-inkMuted">interface</span>
           </div>
 
-          <div className="flex items-center gap-6">
-            <ViewToggle view={view} setView={setView} />
-            <div className="flex items-center gap-2">
-              {LAYERS.map((layer) => (
-                <LayerChip
-                  key={layer}
-                  layer={layer}
-                  active={activeLayers.has(layer)}
-                  onClick={() => toggleLayer(layer)}
-                />
-              ))}
-            </div>
+          <div className="flex items-center gap-2">
+            {LAYERS.map((layer) => (
+              <LayerChip
+                key={layer}
+                layer={layer}
+                active={activeLayers.has(layer)}
+                onClick={() => toggleLayer(layer)}
+              />
+            ))}
           </div>
         </div>
 
-        <svg role="img" viewBox="0 0 1480 720" className="w-full block">
+        <ScopeLegend />
+
+        <svg role="img" viewBox="0 0 1460 720" className="w-full block">
           <title>Schematic: PV strings to electrolyser DC terminals via main switchgear and modular DC/DC conversion.</title>
 
           <defs>
@@ -345,6 +297,24 @@ export function Interface() {
             />
           ))}
 
+          {/* Out-of-skid scope labels (PV field + electrolyser sentinel) */}
+          <text
+            x={120} y={392} textAnchor="middle"
+            fontSize={9}
+            fill={colors.inkMuted}
+            fontFamily={fonts.mono}
+          >
+            in field, out of scope
+          </text>
+          <text
+            x={1410} y={342} textAnchor="middle"
+            fontSize={9}
+            fill={colors.inkMuted}
+            fontFamily={fonts.mono}
+          >
+            out of scope
+          </text>
+
           {/* Sentinel — to electrolyser */}
           <Sentinel />
 
@@ -353,30 +323,8 @@ export function Interface() {
             <ChainArrow key={i} conn={c} />
           ))}
 
-          {/* Control connections — dashed polylines from safety strip */}
-          {controlOn && CONTROL_CONNECTIONS.map((c) => (
-            <polyline
-              key={c.from}
-              points={c.points.map((p) => `${p.x},${p.y}`).join(' ')}
-              fill="none"
-              stroke={colors.inkMuted}
-              strokeWidth={0.5}
-              strokeDasharray="3 3"
-            />
-          ))}
-
-          {/* Safety strip (top) */}
-          <SafetyStrip
-            def={SAFETY_STRIP}
-            selectedId={selectedId}
-            hoveredId={hovered?.id ?? null}
-            onSelect={setSelected}
-            onHover={onHover}
-            onUnhover={onUnhover}
-          />
-
           {/* Tooltip — rendered last so it floats on top */}
-          {hovered && <HoverTooltip info={hovered} language={language} />}
+          {hovered && <HoverTooltip info={hovered} />}
         </svg>
       </div>
 
@@ -404,16 +352,28 @@ function ContainerBox({
   def, activeLayers, selectedId, hoveredId,
   onSelect, onHover, onUnhover, showStandards,
 }: ContainerBoxProps) {
-  const { x, y, width, height, name, badge, rows, id } = def;
+  const { x, y, width, height, name, badge, rows, id, dashed } = def;
   const headerCentre = { x: x + width / 2, y: y + 18 };
   const headerHovered = hoveredId === id;
   const headerSelected = selectedId === id;
+
+  // Cumulative y positions per row — single-line rows take 18 px,
+  // two-line wrapped rows take 30 px.
+  const rowYs: number[] = [];
+  let yCursor = y + 28 + 14;
+  for (let i = 0; i < rows.length; i++) {
+    rowYs.push(yCursor);
+    yCursor += rows[i].labelWrap ? 30 : 18;
+  }
 
   return (
     <g>
       <rect
         x={x} y={y} width={width} height={height} rx={6}
-        stroke={colors.line} strokeWidth={0.5} fill={colors.surface}
+        stroke={dashed ? colors.inkMuted : colors.line}
+        strokeWidth={0.5}
+        strokeDasharray={dashed ? '4 4' : undefined}
+        fill={dashed ? 'none' : colors.surface}
       />
 
       {/* Header band — clickable */}
@@ -455,10 +415,9 @@ function ContainerBox({
         <RowText
           key={row.id ?? `row-${i}`}
           row={row}
-          rowIndex={i}
+          rowY={rowYs[i]}
           containerX={x}
           containerWidth={width}
-          containerY={y}
           activeLayers={activeLayers}
           selectedId={selectedId}
           hoveredId={hoveredId}
@@ -479,10 +438,9 @@ function ContainerBox({
 
 interface RowTextProps {
   row: RowDef;
-  rowIndex: number;
+  rowY: number;
   containerX: number;
   containerWidth: number;
-  containerY: number;
   activeLayers: Set<DiagramLayer>;
   selectedId: ComponentId | null;
   hoveredId: ComponentId | null;
@@ -494,11 +452,10 @@ interface RowTextProps {
 }
 
 function RowText({
-  row, rowIndex, containerX, containerWidth, containerY,
+  row, rowY, containerX, containerWidth,
   activeLayers, selectedId, hoveredId,
   onSelect, onHover, onUnhover, showStandards, showSkidDivider,
 }: RowTextProps) {
-  const rowY = containerY + 28 + 14 + rowIndex * 18;
   const baseX = containerX + 12 + (row.indent ?? 0);
   const visible = rowVisible(row.id, activeLayers);
   const isSelected = row.id !== null && selectedId === row.id;
@@ -533,10 +490,8 @@ function RowText({
         fill={fill}
       >
         {row.label}
-        {row.annotation && (
-          <tspan dx={8} fontSize={9} fill={colors.inkMuted}>
-            {row.annotation}
-          </tspan>
+        {row.labelWrap && (
+          <tspan x={baseX} dy={12}>{row.labelWrap}</tspan>
         )}
         {showStandards && stdLabel && isPrimary && (
           <tspan dx={8} fontSize={9} fill={colors.inkMuted}>
@@ -552,64 +507,6 @@ function RowText({
           strokeDasharray="2 3"
         />
       )}
-    </g>
-  );
-}
-
-// ────────────────────────────────────────────────────────────────
-// SafetyStrip
-// ────────────────────────────────────────────────────────────────
-
-interface SafetyStripProps {
-  def: SafetyStripDef;
-  selectedId: ComponentId | null;
-  hoveredId: ComponentId | null;
-  onSelect: (id: ComponentId) => void;
-  onHover: (info: HoverInfo) => void;
-  onUnhover: () => void;
-}
-
-function SafetyStrip({
-  def, selectedId, hoveredId, onSelect, onHover, onUnhover,
-}: SafetyStripProps) {
-  const { x, y, width, height, header, labelY, labels } = def;
-  return (
-    <g>
-      <rect
-        x={x} y={y} width={width} height={height} rx={6}
-        stroke={colors.inkMuted} strokeWidth={0.5} fill={colors.surface}
-      />
-      <text
-        x={x + 12} y={y + 18}
-        fontSize={11} fill={colors.inkMuted} fontFamily={fonts.mono}
-      >
-        {header}
-      </text>
-      {labels.map((l) => {
-        const isSelected = selectedId === l.id;
-        const isHovered = hoveredId === l.id;
-        let fill: string;
-        if (isSelected) fill = colors.pv;
-        else if (isHovered) fill = colors.ink;
-        else fill = colors.inkMuted;
-        return (
-          <g
-            key={l.id}
-            style={{ cursor: 'pointer' }}
-            onClick={() => onSelect(l.id)}
-            onMouseEnter={() => onHover({ id: l.id, x: l.x, y: labelY })}
-            onMouseLeave={onUnhover}
-          >
-            <text
-              x={l.x} y={labelY}
-              textAnchor="middle"
-              fontSize={11} fill={fill} fontFamily={fonts.mono}
-            >
-              {l.label}
-            </text>
-          </g>
-        );
-      })}
     </g>
   );
 }
@@ -721,15 +618,40 @@ function ChainArrow({ conn }: { conn: ChainConn }) {
   );
 }
 
-interface HoverTooltipProps {
-  info: HoverInfo;
-  language: 'engineer' | 'plain';
+function ScopeLegend() {
+  return (
+    <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2">
+        <svg width={16} height={8} viewBox="0 0 16 8" aria-hidden="true">
+          <rect
+            x={0.5} y={0.5} width={15} height={7} rx={1}
+            fill="none" stroke={colors.inkMuted} strokeWidth={0.5}
+            strokeDasharray="2 2"
+          />
+        </svg>
+        <span className="font-mono text-[10px] text-inkMuted">out of scope</span>
+      </div>
+      <div className="flex items-center gap-2">
+        <svg width={16} height={8} viewBox="0 0 16 8" aria-hidden="true">
+          <rect
+            x={0.5} y={0.5} width={15} height={7} rx={1}
+            fill="none" stroke={colors.line} strokeWidth={0.5}
+          />
+        </svg>
+        <span className="font-mono text-[10px] text-inkMuted">in scope</span>
+      </div>
+    </div>
+  );
 }
 
-function HoverTooltip({ info, language }: HoverTooltipProps) {
+interface HoverTooltipProps {
+  info: HoverInfo;
+}
+
+function HoverTooltip({ info }: HoverTooltipProps) {
   const c = componentById.get(info.id);
   if (!c) return null;
-  const text = c.hoverNote?.[language] ?? c.name[language];
+  const text = c.hoverNote?.engineer ?? c.name.engineer;
   const charW = 6.6;
   const padX = 8;
   const width = Math.max(80, text.length * charW + padX * 2);
@@ -755,35 +677,8 @@ function HoverTooltip({ info, language }: HoverTooltipProps) {
 }
 
 // ────────────────────────────────────────────────────────────────
-// Toolbar controls (carried over from Phase 4)
+// Layer chip toolbar control
 // ────────────────────────────────────────────────────────────────
-
-interface ViewToggleProps {
-  view: InterfaceView;
-  setView: (v: InterfaceView) => void;
-}
-
-function ViewToggle({ view, setView }: ViewToggleProps) {
-  return (
-    <div className="flex items-center font-mono text-[12px]">
-      <button
-        type="button"
-        onClick={() => setView('schematic')}
-        className={`px-3 py-1 ${view === 'schematic' ? 'text-ink' : 'text-inkMuted'} focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm`}
-      >
-        schematic
-      </button>
-      <span className="h-4 w-px bg-border" aria-hidden="true" />
-      <button
-        type="button"
-        onClick={() => setView('skid')}
-        className={`px-3 py-1 ${view === 'skid' ? 'text-ink' : 'text-inkMuted'} focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm`}
-      >
-        skid cutaway
-      </button>
-    </div>
-  );
-}
 
 interface LayerChipProps {
   layer: DiagramLayer;
