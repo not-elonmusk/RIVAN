@@ -110,3 +110,6 @@ through it without an interpreter.
 - Phase 12 — UI refinement pass (eight changes) — complete.
 - Phase 14 — Final polish: hide 2 faults, sun/stack states, keyboard shortcuts, viewBox fix — complete.
 - Phase 15 — Final batch: zoom, clickable overview, brand mark, scope legend, OE labels — complete.
+- Phase 16 — Canvas widening, Fault Lab restructure, scrollable inspector — complete.
+- Phase 17 — Overflow fix pass — complete.
+- Phase 18 — Alignment fix, caption deletion, tier-1 annotation — complete.

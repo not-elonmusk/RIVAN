@@ -86,30 +86,34 @@ export function Inspector() {
             key="drawer"
             role="dialog"
             aria-label={`Inspector: ${c.name.engineer}`}
-            className="fixed top-0 right-0 z-30 h-screen w-full md:w-[400px] bg-bg border-l border-border overflow-y-auto"
+            className="fixed top-0 right-0 z-30 h-screen w-full md:w-[400px] bg-bg border-l border-border flex flex-col"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: motionTokens.duration.base, ease: motionTokens.ease }}
           >
-            <div className="p-8 flex flex-col gap-4">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-[11px] text-inkMuted leading-none">
-                    &lt;002.{c.category}&gt;
-                  </span>
-                  <StatusChip status={c.status} />
-                </div>
-                <button
-                  type="button"
-                  onClick={close}
-                  aria-label="Close inspector"
-                  className="text-inkMuted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm"
-                >
-                  <X size={18} />
-                </button>
+            {/* Sticky header — section tag, status chip, close button.
+                Stays pinned while the body below scrolls. */}
+            <div className="flex-shrink-0 flex items-center justify-between gap-4 px-8 pt-6 pb-4 bg-bg border-b border-border">
+              <div className="flex items-center gap-4">
+                <span className="font-mono text-[11px] text-inkMuted leading-none">
+                  &lt;002.{c.category}&gt;
+                </span>
+                <StatusChip status={c.status} />
               </div>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close inspector"
+                className="text-inkMuted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-sm"
+              >
+                <X size={18} />
+              </button>
+            </div>
 
+            {/* Scrollable content — uses the inspector-scroll class
+                from global.css for a slim ink-muted scrollbar. */}
+            <div className="inspector-scroll flex-1 overflow-y-auto px-8 py-6 flex flex-col gap-4">
               <h3 className="font-sans text-[24px] font-medium text-ink leading-tight">
                 {c.name.engineer}
               </h3>

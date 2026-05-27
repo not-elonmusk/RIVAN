@@ -33,7 +33,7 @@ function TopBar() {
   return (
     <>
       <header className="sticky top-0 z-10 h-14 bg-bg border-b border-border">
-        <div className="mx-auto max-w-7xl h-full px-8 flex items-center justify-between">
+        <div className="mx-auto max-w-[1600px] h-full px-8 flex items-center justify-between">
           <div className="flex flex-col leading-none">
             <span className="font-sans text-[16px] font-bold tracking-wider text-ink">RIVAN</span>
             <span className="font-mono text-[10px] text-inkMuted mt-1">pv → stack</span>
@@ -93,7 +93,7 @@ function AssumptionsPanel({ open, onClose }: AssumptionsPanelProps) {
               <ul className="space-y-2 font-sans text-[14px] text-inkMuted">
                 <li>
                   <span className="font-medium text-ink">Inverter</span>
-                  <span> — no AC bus. Removing it saves ~4 % round-trip efficiency and an entire grid-compliance burden.</span>
+                  <span> — no AC bus.</span>
                 </li>
                 <li>
                   <span className="font-medium text-ink">Transformer</span>

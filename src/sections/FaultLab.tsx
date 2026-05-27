@@ -66,7 +66,7 @@ const MINI_CONTAINERS: MiniContainer[] = [
     id: 'pv-string',
     name: 'PV field',
     badge: '× 80',
-    x: 20, y: 130, width: 200, height: 60,
+    x: 45, y: 135, width: 200, height: 70,
     rows: [
       { id: 'pv-string',      emphasis: 'primary'   },
       { id: 'field-dc-cable', emphasis: 'secondary' },
@@ -76,7 +76,7 @@ const MINI_CONTAINERS: MiniContainer[] = [
     id: 'field-combiner-box',
     name: 'String connection box',
     badge: '× 8',
-    x: 270, y: 115, width: 220, height: 95,
+    x: 295, y: 115, width: 220, height: 110,
     rows: [
       { id: 'field-combiner-box',      emphasis: 'primary'   },
       { id: 'gpv-string-fuse',         emphasis: 'secondary' },
@@ -88,7 +88,7 @@ const MINI_CONTAINERS: MiniContainer[] = [
   {
     id: 'main-dc-switchgear',
     name: 'Main DC switchgear',
-    x: 540, y: 105, width: 240, height: 120,
+    x: 565, y: 100, width: 240, height: 140,
     rows: [
       { id: 'main-dc-switchgear',   emphasis: 'primary'   },
       { id: 'feeder-dc-mccb',       emphasis: 'secondary' },
@@ -103,26 +103,26 @@ const MINI_CONTAINERS: MiniContainer[] = [
     id: 'dcdc-skid',
     name: 'DC/DC converter skid',
     badge: '4 × 250 kW',
-    x: 830, y: 80, width: 280, height: 180,
+    x: 855, y: 70, width: 280, height: 205,
     rows: [
       { id: 'dcdc-skid',              emphasis: 'primary'                  },
-      { id: 'dcdc-module',            emphasis: 'primary',   indent: 8     },
-      { id: 'input-ar-fuse',          emphasis: 'secondary', indent: 16    },
-      { id: 'input-disconnector',     emphasis: 'secondary', indent: 16    },
-      { id: 'input-contactor',        emphasis: 'secondary', indent: 16    },
-      { id: 'pre-charge-circuit',     emphasis: 'secondary', indent: 16    },
-      { id: 'input-emc-filter',       emphasis: 'secondary', indent: 16    },
-      { id: 'dc-link-caps',           emphasis: 'secondary', indent: 16    },
-      { id: 'sic-power-stage',        emphasis: 'secondary', indent: 16    },
-      { id: 'output-inductor-filter', emphasis: 'secondary', indent: 16    },
-      { id: 'reverse-block-diode',    emphasis: 'secondary', indent: 16    },
-      { id: 'cabinet-temp-sensors',   emphasis: 'secondary', indent: 16    },
+      { id: 'dcdc-module',            emphasis: 'primary',   indent: 10    },
+      { id: 'input-ar-fuse',          emphasis: 'secondary', indent: 20    },
+      { id: 'input-disconnector',     emphasis: 'secondary', indent: 20    },
+      { id: 'input-contactor',        emphasis: 'secondary', indent: 20    },
+      { id: 'pre-charge-circuit',     emphasis: 'secondary', indent: 20    },
+      { id: 'input-emc-filter',       emphasis: 'secondary', indent: 20    },
+      { id: 'dc-link-caps',           emphasis: 'secondary', indent: 20    },
+      { id: 'sic-power-stage',        emphasis: 'secondary', indent: 20    },
+      { id: 'output-inductor-filter', emphasis: 'secondary', indent: 20    },
+      { id: 'reverse-block-diode',    emphasis: 'secondary', indent: 20    },
+      { id: 'cabinet-temp-sensors',   emphasis: 'secondary', indent: 20    },
     ],
   },
   {
     id: 'output-mccb-uvr',
     name: 'Output protection',
-    x: 1160, y: 95, width: 200, height: 140,
+    x: 1185, y: 90, width: 200, height: 180,
     rows: [
       { id: 'output-ar-fuse',      emphasis: 'secondary' },
       { id: 'output-contactor',    emphasis: 'secondary' },
@@ -138,18 +138,18 @@ const MINI_CONTAINERS: MiniContainer[] = [
 ];
 
 const MINI_ARROWS: MiniArrow[] = [
-  { x1: 220,  x2: 270,  y: 170 },
-  { x1: 490,  x2: 540,  y: 170 },
-  { x1: 780,  x2: 830,  y: 170 },
-  { x1: 1110, x2: 1160, y: 170 },
+  { x1: 245,  x2: 295,  y: 170 },
+  { x1: 515,  x2: 565,  y: 170 },
+  { x1: 805,  x2: 855,  y: 170 },
+  { x1: 1135, x2: 1185, y: 170 },
 ];
 
 const MINI_BONDING_DROPS: MiniBondingDrop[] = [
-  { x: 120,  y1: 190, y2: 275 },
-  { x: 380,  y1: 210, y2: 275 },
-  { x: 660,  y1: 225, y2: 275 },
-  { x: 970,  y1: 260, y2: 275 },
-  { x: 1260, y1: 235, y2: 275 },
+  { x: 145,  y1: 205, y2: 280 },
+  { x: 405,  y1: 225, y2: 280 },
+  { x: 685,  y1: 240, y2: 280 },
+  { x: 995,  y1: 275, y2: 280 },
+  { x: 1285, y1: 270, y2: 280 },
 ];
 
 interface MiniSatellite {
@@ -159,10 +159,10 @@ interface MiniSatellite {
 }
 
 const MINI_SATELLITES: MiniSatellite[] = [
-  { id: 'safety-plc',             x: 1140, y: 30 },
-  { id: 'permissive-trip-wiring', x: 1140, y: 50 },
-  { id: 'e-stop-loop',            x: 1140, y: 70 },
-  { id: 'door-interlocks',        x: 1140, y: 90 },
+  { id: 'safety-plc',             x: 1160, y: 30 },
+  { id: 'permissive-trip-wiring', x: 1160, y: 50 },
+  { id: 'e-stop-loop',            x: 1160, y: 70 },
+  { id: 'door-interlocks',        x: 1160, y: 90 },
 ];
 
 const SAFETY_IDS: ComponentId[] = MINI_SATELLITES.map((s) => s.id);
@@ -195,14 +195,14 @@ const VISIBLE_FAULT_IDS: FaultId[] = [
 ];
 
 // Sun symbol — six ticks at 60° intervals around a 14-px circle
-// centred on (20, 170), starting 16 px from centre and extending
+// centred on (25, 170), starting 16 px from centre and extending
 // 20 px out (4-px tick length).
 const MINI_SUN_TICKS = Array.from({ length: 6 }, (_, i) => {
   const a = (i * Math.PI) / 3;
   return {
-    x1: 20 + 16 * Math.cos(a),
+    x1: 25 + 16 * Math.cos(a),
     y1: 170 + 16 * Math.sin(a),
-    x2: 20 + 20 * Math.cos(a),
+    x2: 25 + 20 * Math.cos(a),
     y2: 170 + 20 * Math.sin(a),
   };
 });
@@ -337,28 +337,26 @@ export function FaultLab() {
 
   return (
     <section id="fault-lab" className="min-h-screen px-8 py-16">
-      <div className="mx-auto max-w-7xl flex flex-col gap-8">
+      <div className="mx-auto max-w-[1600px] flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <span className="font-mono text-[12px] leading-none text-inkMuted">&lt;003&gt;</span>
           <span className="font-mono text-[12px] leading-none text-inkMuted">fault lab</span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-8">
-          <FaultList
-            selectedFaultId={selectedFaultId}
-            onSelect={setSelectedFault}
-          />
-          <FaultPreview
-            fault={fault}
-            stepIndex={stepIndex}
-            isPlaying={isPlaying}
-            speed={speed}
-            onStepJump={handleStepJump}
-            onPlayPause={handlePlayPause}
-            onReset={handleReset}
-            onSpeedChange={handleSpeedChange}
-          />
-        </div>
+        <FaultList
+          selectedFaultId={selectedFaultId}
+          onSelect={setSelectedFault}
+        />
+        <FaultPreview
+          fault={fault}
+          stepIndex={stepIndex}
+          isPlaying={isPlaying}
+          speed={speed}
+          onStepJump={handleStepJump}
+          onPlayPause={handlePlayPause}
+          onReset={handleReset}
+          onSpeedChange={handleSpeedChange}
+        />
       </div>
     </section>
   );
@@ -375,7 +373,7 @@ interface FaultListProps {
 
 function FaultList({ selectedFaultId, onSelect }: FaultListProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-row flex-wrap gap-3">
       {VISIBLE_FAULT_IDS.map((id, i) => {
         const f = faultById.get(id);
         if (!f) return null;
@@ -406,20 +404,17 @@ function FaultTile({ fault, number, selected, onClick }: FaultTileProps) {
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`text-left rounded-md p-4 border-[0.5px] border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-ink transition-colors ${
-        selected ? 'border-l-2 border-l-fault' : 'hover:bg-border/30'
+      className={`text-left rounded-md px-3 py-2 border-[0.5px] border-border w-[200px] h-[56px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ink transition-colors ${
+        selected ? 'border-l-2 border-l-fault bg-surface' : 'hover:bg-border/30'
       }`}
       style={selected ? { backgroundColor: `${colors.fault}14` } : undefined}
     >
       <div className="flex flex-col gap-1">
-        <span className="font-mono text-[11px] leading-none text-inkMuted">
+        <span className="font-mono text-[10px] leading-none text-inkMuted">
           &lt;003.{number}&gt;
         </span>
-        <span className="font-sans text-[16px] font-medium text-ink leading-tight">
+        <span className="font-sans text-[13px] font-medium text-ink leading-tight line-clamp-2">
           {fault.name.engineer}
-        </span>
-        <span className="font-mono text-[11px] text-inkMuted leading-snug line-clamp-2">
-          {fault.summary.engineer}
         </span>
       </div>
     </button>
@@ -560,13 +555,13 @@ function MiniSchematic({ fault, step }: MiniSchematicProps) {
 
       {/* Bonding bar */}
       <rect
-        x={20} y={275} width={1340} height={14} rx={3}
+        x={20} y={280} width={1390} height={14} rx={3}
         stroke={colors.earth} strokeWidth={0.5} fill={colors.surface}
       />
       <text
-        x={690} y={286}
+        x={715} y={291}
         textAnchor="middle"
-        fontSize={9}
+        fontSize={10}
         fill={colors.inkMuted}
         fontFamily={fonts.mono}
       >
@@ -584,14 +579,14 @@ function MiniSchematic({ fault, step }: MiniSchematicProps) {
       ))}
 
       {/* Earth electrode */}
-      <line x1={1240} x2={1240} y1={289} y2={300} stroke={colors.earth} strokeWidth={0.5} />
-      <line x1={1228} x2={1252} y1={300} y2={300} stroke={colors.earth} strokeWidth={1} />
-      <line x1={1232} x2={1248} y1={304} y2={304} stroke={colors.earth} strokeWidth={0.8} />
-      <line x1={1236} x2={1244} y1={308} y2={308} stroke={colors.earth} strokeWidth={0.6} />
+      <line x1={1240} x2={1240} y1={294} y2={304} stroke={colors.earth} strokeWidth={0.5} />
+      <line x1={1228} x2={1252} y1={304} y2={304} stroke={colors.earth} strokeWidth={1} />
+      <line x1={1232} x2={1248} y1={308} y2={308} stroke={colors.earth} strokeWidth={0.8} />
+      <line x1={1236} x2={1244} y1={312} y2={312} stroke={colors.earth} strokeWidth={0.6} />
       <text
-        x={1258} y={306}
+        x={1258} y={310}
         textAnchor="start"
-        fontSize={8}
+        fontSize={9}
         fill={colors.inkMuted}
         fontFamily={fonts.mono}
       >
@@ -627,7 +622,7 @@ function MiniSchematic({ fault, step }: MiniSchematicProps) {
       {/* Sun symbol — source. Dims to inkMuted when the plant is
           fully halted (electrolyser process trip, safe phase). */}
       <g>
-        <circle cx={20} cy={170} r={14} fill={sunFill} />
+        <circle cx={25} cy={170} r={14} fill={sunFill} />
         {MINI_SUN_TICKS.map((t, i) => (
           <line
             key={i}
@@ -637,14 +632,32 @@ function MiniSchematic({ fault, step }: MiniSchematicProps) {
         ))}
       </g>
 
+      {/* Tier-1 outsourcing annotation around Container 4. Same
+          intent as the Interface annotation, compact label. */}
+      <rect
+        x={859} y={74} width={272} height={197} rx={6}
+        fill="none"
+        stroke={colors.pv} strokeWidth={0.5}
+        strokeDasharray="6 4"
+        pointerEvents="none"
+      />
+      <text
+        x={995} y={58} textAnchor="middle"
+        fontSize={8}
+        fill={colors.pv} fontFamily={fonts.mono}
+        pointerEvents="none"
+      >
+        RIVAN to control
+      </text>
+
       {/* Electrolyser stack symbol — sink. Sits to the right of
           Container 5; dims when disconnected at end of fault 6. */}
       <g style={{ opacity: stackOpacity }}>
-        <rect x={1370} y={160} width={36} height={6}
+        <rect x={1405} y={160} width={36} height={6}
           stroke={colors.ink} strokeWidth={0.5} fill={stackFill} />
-        <rect x={1370} y={170} width={36} height={6}
+        <rect x={1405} y={170} width={36} height={6}
           stroke={colors.ink} strokeWidth={0.5} fill={stackFill} />
-        <rect x={1370} y={180} width={36} height={6}
+        <rect x={1405} y={180} width={36} height={6}
           stroke={colors.ink} strokeWidth={0.5} fill={stackFill} />
       </g>
     </svg>
@@ -674,8 +687,8 @@ function MiniContainerBox({ container, states }: MiniContainerBoxProps) {
 
       {/* Header label */}
       <text
-        x={x + 8} y={y + 12}
-        fontSize={10} fontWeight={500}
+        x={x + 8} y={y + 14}
+        fontSize={11} fontWeight={500}
         fill={colors.ink}
         fontFamily={fonts.sans}
       >
@@ -683,9 +696,9 @@ function MiniContainerBox({ container, states }: MiniContainerBoxProps) {
       </text>
       {badge && (
         <text
-          x={x + width - 8} y={y + 12}
+          x={x + width - 8} y={y + 14}
           textAnchor="end"
-          fontSize={8}
+          fontSize={9}
           fill={colors.inkMuted}
           fontFamily={fonts.mono}
         >
@@ -695,7 +708,7 @@ function MiniContainerBox({ container, states }: MiniContainerBoxProps) {
 
       {/* Header divider */}
       <line
-        x1={x} x2={x + width} y1={y + 18} y2={y + 18}
+        x1={x} x2={x + width} y1={y + 22} y2={y + 22}
         stroke={colors.border} strokeWidth={0.3}
       />
 
@@ -728,7 +741,7 @@ function MiniRowText({ row, rowIndex, containerX, state }: MiniRowTextProps) {
   const c = componentById.get(row.id);
   if (!c) return null;
 
-  const rowY = 18 + 10 + rowIndex * 12; // relative to container y
+  const rowY = 22 + 12 + rowIndex * 14; // relative to container y
   const baseX = containerX + 8 + (row.indent ?? 0);
   const isPrimary = row.emphasis === 'primary';
 
@@ -757,7 +770,7 @@ function MiniRowText({ row, rowIndex, containerX, state }: MiniRowTextProps) {
   const textNode = pulse ? (
     <motion.text
       x={baseX} y={absY}
-      fontSize={10}
+      fontSize={11}
       fill={fill}
       fontFamily={fonts.mono}
       animate={{ opacity: [0.8, 1, 0.8] }}
@@ -768,7 +781,7 @@ function MiniRowText({ row, rowIndex, containerX, state }: MiniRowTextProps) {
   ) : (
     <text
       x={baseX} y={absY}
-      fontSize={10}
+      fontSize={11}
       fill={fill}
       fontFamily={fonts.mono}
       opacity={opacity}
@@ -885,7 +898,7 @@ function TimelineScrubber({ stepIndex, onJump }: TimelineScrubberProps) {
             onClick={() => onJump(i)}
             aria-pressed={isActive}
             className={`${baseClass} ${stateClass}`}
-            style={{ width: 60, height: 32 }}
+            style={{ width: 84, height: 32 }}
           >
             {phase}
           </button>

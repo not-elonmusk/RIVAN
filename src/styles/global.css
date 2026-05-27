@@ -41,9 +41,19 @@ body {
   background: theme(colors.bg);
   color: theme(colors.ink);
   font-feature-settings: 'cv11', 'ss01';
-  /* Match the visual scale that reads correctly at Chrome 130% zoom.
-     `zoom` is non-standard but cleanly supported in Chromium and
-     WebKit; sticky positioning continues to work under it (unlike
-     `transform: scale()`, which breaks sticky in some browsers). */
-  zoom: 1.2;
+}
+
+/* Inspector drawer body scrollbar — slim, ink-muted, matches palette. */
+.inspector-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.inspector-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.inspector-scroll::-webkit-scrollbar-thumb {
+  background: var(--c-border);
+  border-radius: 4px;
+}
+.inspector-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--c-ink-muted);
 }

@@ -109,7 +109,7 @@ const CONTAINERS: ContainerDef[] = [
     id: 'dcdc-skid',
     name: 'DC/DC converter skid',
     badge: '4 × 250 kW SiC',
-    x: 830, y: 140, width: 280, height: 280,
+    x: 830, y: 180, width: 280, height: 280,
     rows: [
       { id: 'dcdc-skid',              label: 'DC/DC converter skid',           emphasis: 'primary'                    },
       { id: 'dcdc-module',            label: 'DC/DC module',                   emphasis: 'primary',   indent: 12      },
@@ -166,7 +166,7 @@ const BONDING_DROPS: BondingDrop[] = [
   { x: 120,  y1: 380, y2: 540 },  // C1
   { x: 380,  y1: 420, y2: 540 },  // C2
   { x: 660,  y1: 440, y2: 540 },  // C3
-  { x: 970,  y1: 420, y2: 540 },  // C4
+  { x: 970,  y1: 460, y2: 540 },  // C4
   { x: 1260, y1: 440, y2: 540 },  // C5
 ];
 
@@ -210,7 +210,7 @@ export function Interface() {
 
   return (
     <section id="interface" className="min-h-screen px-8 py-16">
-      <div className="mx-auto max-w-7xl flex flex-col gap-6">
+      <div className="mx-auto max-w-[1600px] flex flex-col gap-6">
         <div className="flex items-start justify-between gap-8 flex-wrap">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-[12px] leading-none text-inkMuted">&lt;002&gt;</span>
@@ -317,6 +317,25 @@ export function Interface() {
 
           {/* Sentinel — to electrolyser */}
           <Sentinel />
+
+          {/* Tier-1 outsourcing annotation around Container 4 only.
+              The DC/DC converter is normally bought from a tier-1 OEM
+              under a control spec rather than designed in-house. */}
+          <rect
+            x={834} y={184} width={272} height={272} rx={8}
+            fill="none"
+            stroke={colors.pv} strokeWidth={0.5}
+            strokeDasharray="6 4"
+            pointerEvents="none"
+          />
+          <text
+            x={970} y={156} textAnchor="middle"
+            fontSize={10}
+            fill={colors.pv} fontFamily={fonts.mono}
+            pointerEvents="none"
+          >
+            usually outsourced to tier 1 — RIVAN to control
+          </text>
 
           {/* Chain arrows — energy layer */}
           {energyOn && CHAIN_CONNECTIONS.map((c, i) => (
@@ -596,11 +615,12 @@ function Sentinel() {
         fill="none"
       />
       <text
-        x={1410} y={313}
+        x={1410} y={306}
         textAnchor="middle"
         fontSize={10} fill={colors.inkMuted} fontFamily={fonts.mono}
       >
-        to electrolyser
+        to
+        <tspan x={1410} dy="1.2em">electrolyser</tspan>
       </text>
     </g>
   );
